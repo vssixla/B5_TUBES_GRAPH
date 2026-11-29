@@ -1,84 +1,114 @@
-"""Satu snapshot graf aktif untuk kedua algoritma; tanpa state global sesi."""
-from collections import defaultdict
-from statistics import median
+"""State per sesi; satu batch = satu iterasi, urutan ID leksikografis."""
+
+from copy import deepcopy
 from time import perf_counter_ns
-import math
-from algorithms.registry import ALGORITHMS
-from algorithms.mst.kruskal import kruskal
-from config.settings import BENCHMARK_ROUNDS, BENCHMARK_BATCH_SIZE, WARMUP_RUNS
-from .analysis import connected_components, evaluate
-
-
-def benchmark(node_ids, edges, rounds=BENCHMARK_ROUNDS, batch_size=BENCHMARK_BATCH_SIZE):
-    # Pemanasan dan urutan bergantian mengurangi bias urutan eksekusi.
-    for function in ALGORITHMS.values():
-        for _ in range(WARMUP_RUNS):
-            function(node_ids, edges)
-    samples = {name: [] for name in ALGORITHMS}
-    for round_no in range(rounds):
-        names = list(ALGORITHMS)
-        if round_no % 2:
-            names.reverse()
-        for name in names:
-            function = ALGORITHMS[name]
-            start = perf_counter_ns()
-            for _ in range(batch_size):
-                function(node_ids, edges, trace=False)
-            elapsed = perf_counter_ns() - start
-            samples[name].append(elapsed / batch_size / 1_000_000)
-    return {name: median(values) for name, values in samples.items()}
+from algorithms.registry import AlgorithmRegistry
+from .analysis import certify, connected_components
 
 
 class SimulationRunner:
     def __init__(self, graph, observers=()):
-        self.graph = graph
-        self.observers = tuple(observers)
-        nodes, edges = graph.nodes, graph.edges
-        self.nodes, self.edges = nodes, edges
-        self.node_ids = [n.node_id for n in nodes]
-        self.edge_ids = {e.edge_id for e in edges}
-        if len(connected_components(self.node_ids, edges)) != 1:
-            raise ValueError("Dataset awal harus terhubung untuk baseline MST.")
-        self.baseline_weight = kruskal(self.node_ids, edges)["total_weight"]
+        self.model = graph
+        self.observers = list(observers)
+        self.reset()
+
+    def attach(self, observer):
+        self.observers.append(observer)
+
+    def reset(self):
+        self.solvers = {
+            k: AlgorithmRegistry.create(k, self.model)
+            for k in self.model.metadata.get("algorithms", ("kruskal", "dynamic_mst"))
+        }
+        self.failed = []
+        self.iteration = 0
+        self.baseline = None
 
     def dataset(self):
-        pairs = defaultdict(list)
-        for e in self.edges:
-            pairs[tuple(sorted((e.source, e.target)))].append(e.edge_id)
-        return {"nodes": [n.to_dict() for n in self.nodes], "edges": [e.to_dict() for e in self.edges],
-                "center": "N01", "baseline_weight_ms": self.baseline_weight,
-                "parallel_groups": [ids for ids in pairs.values() if len(ids) > 1]}
+        return self.model.get_topology_dict()
 
-    def compute(self, failed_ids):
-        if not isinstance(failed_ids, list) or any(not isinstance(x, str) for x in failed_ids):
-            raise ValueError("failed_edge_ids harus berupa array ID edge.")
-        if len(set(failed_ids)) != len(failed_ids):
-            raise ValueError("Edge yang sama tidak boleh diputus dua kali.")
-        if set(failed_ids) - self.edge_ids:
-            raise ValueError("Ada ID edge yang tidak dikenal.")
-        failed = set(failed_ids)
-        active = self.graph.active_edges(failed)
-        components = connected_components(self.node_ids, active)
-        reachable = next(c for c in components if "N01" in c)
-        times = benchmark(self.node_ids, active)
+    def build(self):
+        if self.baseline is not None:
+            raise ValueError("MST sudah dibangun.")
+        return self._advance([])
+
+    def fail(self, ids):
+        event = {"type": "EDGE_REMOVED", "edge_ids": ids}
+        ordered = self.solvers["kruskal"].check_event(event)
+        return self._advance(ordered)
+
+    def _advance(self, ids):
+        # Kerjakan pada salinan sesi. Dua solver dan iterasi baru dikomit bersama
+        # setelah sertifikasi. Salinan tidak termasuk pengukuran waktu.
+        solvers = deepcopy(
+            self.solvers,
+            {
+                id(self.model): self.model,
+                id(self.model.adjacency): self.model.adjacency,
+            },
+        )
+        event = {"type": "EDGE_REMOVED", "edge_ids": ids}
         results = {}
-        for name, function in ALGORITHMS.items():
-            result = function(self.node_ids, active, trace=True)
-            result.update(evaluate(self.nodes, active, result, components, self.baseline_weight))
-            result["computation_ms"] = times[name]
-            results[name] = result
-        if not math.isclose(results["kruskal"]["total_weight"], results["prim"]["total_weight"], abs_tol=1e-9):
-            raise ValueError("Validasi gagal: total bobot kedua algoritma berbeda.")
-        report = {"iteration": len(failed_ids), "newly_failed_edge": failed_ids[-1] if failed_ids else None,
-                "failed_edge_ids": failed_ids, "node_count": len(self.nodes), "active_edge_count": len(active),
-                "failed_edge_count": len(failed), "component_count": len(components), "components": components,
-                "connected": len(components) == 1, "center_reachable_nodes": reachable,
-                "center_reachable_count": len(reachable), "center_connectivity_percent": len(reachable) / len(self.nodes) * 100,
-                "unreachable_nodes": sorted(set(self.node_ids) - set(reachable)),
-                "baseline_weight_ms": self.baseline_weight, "results": results,
-                "benchmark": {"rounds": BENCHMARK_ROUNDS, "batch_size": BENCHMARK_BATCH_SIZE, "statistic": "median", "animation_included": False},
-                "validation_passed": True}
-
+        for name, s in solvers.items():
+            t = perf_counter_ns()
+            selected, total = s.handle_dynamic_event(event) if ids else s.run()
+            ms = (perf_counter_ns() - t) / 1e6
+            results[name] = dict(
+                selected_edge_ids=selected,
+                total_cm=total,
+                total_m=total / 100,
+                selected_edge_count=len(selected),
+                computation_ms=ms,
+                operations=s.operations,
+                trace=s.delta_logs,
+                update_status=s.status,
+                replacements=s.replacements,
+            )
+        active = solvers["dynamic_mst"].active
+        components = connected_components(self.model.node_ids, active.values())
+        connected = len(components) == 1
+        reachable = next(group for group in components if self.model.center in group)
+        baseline = (
+            self.baseline
+            if self.baseline is not None
+            else results["kruskal"]["total_cm"]
+        )
+        if results["kruskal"]["total_cm"] != results["dynamic_mst"]["total_cm"]:
+            raise ValueError("Bobot kedua algoritma berbeda.")
+        for r in results.values():
+            r["optimal"] = certify(
+                self.model, active, r["selected_edge_ids"], r["total_cm"], components
+            )
+            r["delta_m"] = (r["total_cm"] - baseline) / 100 if connected else None
+            r["delta_percent"] = (
+                (r["total_cm"] - baseline) * 100 / baseline
+                if connected and baseline
+                else None
+            )
+        self.baseline, self.solvers = baseline, solvers
+        self.iteration += bool(ids)
+        self.failed.extend(ids)
+        report = dict(
+            case_id=self.model.metadata.get("case_id"),
+            iteration=self.iteration,
+            newly_failed=ids,
+            failed_edge_ids=self.failed.copy(),
+            node_count=len(self.model.nodes),
+            active_edge_count=len(active),
+            component_count=len(components),
+            components=components,
+            center_reachable_count=len(reachable),
+            unreachable_nodes=sorted(set(self.model.node_ids) - set(reachable)),
+            connected=connected,
+            solution="MST" if connected else "MSF",
+            results=results,
+            validation_passed=True,
+        )
         for observer in self.observers:
             observer.on_result(report)
         return report
+
+    def execute(self, events=None):
+        yield self.build()
+        for event in self.model.plan["events"] if events is None else events:
+            yield self.fail(event["edge_ids"])

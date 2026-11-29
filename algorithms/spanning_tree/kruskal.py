@@ -2,6 +2,8 @@
 
 from core.base_algorithm import BaseGraphAlgorithm
 from .union_find import UnionFind
+
+
 class KruskalAlgorithm(BaseGraphAlgorithm):
     name = "kruskal"
     SUPPORTED_EVENT_TYPES = frozenset({"EDGE_REMOVED"})

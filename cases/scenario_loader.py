@@ -3,6 +3,8 @@ import yaml
 from core.graph_model import Node, Edge, SpatialGraphModel
 from core.weight_calculator import validate_routes
 from core.analysis import connected_components
+
+
 class ScenarioLoader:
     def __init__(self, yaml_file_path):
         with Path(yaml_file_path).open(encoding="utf-8") as stream:
@@ -81,6 +83,7 @@ class ScenarioLoader:
                 raise ValueError("Endpoint event tidak cocok dengan ID.")
             seen.update(ids)
         return graph
+
 
 def load_scenario(path):
     return ScenarioLoader(path).build_graph_model()

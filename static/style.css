@@ -287,7 +287,7 @@ input {
 .layer-control summary::-webkit-details-marker { display: none; }
 .layer-control summary::after { content: "▾"; }
 .layer-control[open] summary::after { content: "▴"; }
-.layer-control output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+#plan-level { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
 .layer-popup {
   position: absolute;
   z-index: 5;

@@ -5,11 +5,12 @@
   "edges_file": "edges.csv",
   "center": "N01",
   "expected_nodes": 29,
-  "expected_edges": 70,
+  "expected_edges": 52,
   "description": "Rekonstruksi MST pada jaringan komunikasi gudang logistik dua lantai.",
   "default_failure_sequence": [
-    "E28",
-    "E29",
-    "E38"
+    "R01",
+    "R03",
+    "R51",
+    "R52"
   ]
 }

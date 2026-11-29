@@ -1,17 +1,48 @@
-# Algoritma MST yang digunakan oleh dashboard dan runner CLI.
-from .mst.kruskal import KruskalAlgorithm
-from .mst.prim import PrimAlgorithm
+from typing import Dict, List, Type
 
-
+from core.base_algorithm import BaseGraphAlgorithm
 class AlgorithmRegistry:
-    _classes = {"kruskal": KruskalAlgorithm, "prim": PrimAlgorithm}
+    _algorithms: Dict[str, Type[BaseGraphAlgorithm]] = {}
+    _aliases: Dict[str, str] = {}
 
     @classmethod
-    def create(cls, name):
-        key = name.strip().lower()
-        if key not in cls._classes:
-            raise ValueError(f"Algoritma tidak dikenal: {name}. Pilih kruskal atau prim.")
-        return cls._classes[key]()
+    def register(
+        cls, algorithm_id: str, algorithm_cls: Type[BaseGraphAlgorithm]
+    ) -> None:
+        cls._algorithms[algorithm_id] = algorithm_cls
+
+    @classmethod
+    def register_alias(cls, alias: str, algorithm_id: str) -> None:
+        cls._aliases[alias] = algorithm_id
+
+    @classmethod
+    def resolve(cls, key: str) -> str:
+        if key in cls._algorithms:
+            return key
+        if key in cls._aliases:
+            return cls._aliases[key]
+        raise KeyError(
+            f"Algorithm '{key}' tidak terdaftar di registry. "
+            f"Available algorithms: {cls.available()} | Aliases: {sorted(cls._aliases)}"
+        )
+
+    @classmethod
+    def create(cls, key: str, graph_model) -> BaseGraphAlgorithm:
+        algorithm_id = cls.resolve(key)
+        return cls._algorithms[algorithm_id](graph_model)
+
+    @classmethod
+    def available(cls) -> List[str]:
+        return sorted(cls._algorithms.keys())
 
 
-ALGORITHMS = {name: AlgorithmRegistry.create(name).run for name in ("kruskal", "prim")}
+def resolve_algorithm_key(cli_override, plan, metadata, default) -> str:
+    return cli_override or plan.get("algorithm") or metadata.get("algorithm") or default
+
+
+from .spanning_tree.kruskal import KruskalAlgorithm
+from .spanning_tree.dynamic_mst import DynamicMST
+
+AlgorithmRegistry.register("kruskal", KruskalAlgorithm)
+AlgorithmRegistry.register("dynamic_mst", DynamicMST)
+AlgorithmRegistry.register_alias("spanning_tree", "dynamic_mst")

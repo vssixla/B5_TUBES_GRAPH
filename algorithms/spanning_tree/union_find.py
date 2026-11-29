@@ -1,4 +1,4 @@
-# Disjoint Set Union, struktur data pendukung kruskal 
+"""Disjoint-set: path compression dan union by size."""
 class UnionFind:
     def __init__(self, nodes):
         self.parent = {n: n for n in nodes}

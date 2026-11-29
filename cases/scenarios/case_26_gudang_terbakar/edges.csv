@@ -1,71 +1,53 @@
-edge_id,source,target,delay_ms,edge_type
-E01,N01,N27,1.5,backbone
-E02,N27,N13,2.0,backbone
-E03,N13,N12,1.0,backbone
-E04,N12,N11,3.0,backbone
-E05,N11,N10,2.0,backbone
-E06,N10,N06,3.5,backbone
-E07,N06,N07,2.5,backbone
-E08,N07,N29,1.0,backbone
-E09,N29,N09,3.0,backbone
-E10,N09,N08,2.0,backbone
-E11,N08,N28,3.0,backbone
-E12,N28,N14,2.0,backbone
-E13,N14,N15,3.0,backbone
-E14,N15,N26,5.0,backbone
-E15,N26,N20,2.5,backbone
-E16,N20,N21,2.0,backbone
-E17,N21,N23,2.0,backbone
-E18,N23,N24,1.0,backbone
-E19,N24,N19,4.0,backbone
-E20,N19,N18,2.0,backbone
-E21,N18,N17,3.0,backbone
-E22,N17,N16,1.0,backbone
-E23,N16,N25,3.0,backbone
-E24,N25,N22,2.0,backbone
-E25,N22,N05,5.0,backbone
-E26,N05,N04,2.0,backbone
-E27,N04,N03,2.0,backbone
-E28,N03,N02,2.0,backbone
-E29,N02,N01,4.0,backbone
-E30,N01,N13,3.0,alternative
-E31,N01,N14,2.5,alternative
-E32,N01,N15,4.0,alternative
-E33,N14,N22,2.5,alternative
-E34,N14,N08,2.0,alternative
-E35,N14,N09,2.5,alternative
-E36,N14,N07,3.5,alternative
-E37,N14,N06,4.0,alternative
-E38,N15,N02,2.0,alternative
-E39,N15,N03,2.5,alternative
-E40,N15,N04,3.0,alternative
-E41,N22,N23,1.5,alternative
-E42,N22,N24,2.0,alternative
-E43,N22,N21,2.5,alternative
-E44,N22,N20,3.0,alternative
-E45,N22,N19,3.5,alternative
-E46,N22,N18,4.0,alternative
-E47,N22,N16,4.5,alternative
-E48,N26,N16,2.5,alternative
-E49,N25,N18,3.5,alternative
-E50,N23,N01,5.0,alternative
-E51,N01,N12,2.0,alternative
-E52,N27,N12,2.5,alternative
-E53,N10,N15,2.5,alternative
-E54,N11,N15,2.0,alternative
-E55,N12,N09,3.0,alternative
-E56,N13,N09,3.5,alternative
-E57,N07,N09,2.5,alternative
-E58,N16,N18,3.0,alternative
-E59,N17,N18,2.5,alternative
-E60,N17,N25,2.0,alternative
-E61,N18,N22,3.0,alternative
-E62,N19,N24,3.5,alternative
-E63,N20,N26,2.0,alternative
-E64,N21,N24,2.0,alternative
-E65,N16,N20,4.0,alternative
-E66,N23,N19,3.5,alternative
-E67,N22,N17,3.0,alternative
-E68,N27,N14,2.5,alternative
-E69,N15,N11,3.0,alternative
-E70,N25,N21,2.5,alternative
+edge_id,source,target,edge_type,route_horizontal_cm,route_vertical_cm,weight_cm,weight_m,route_reason,shared_riser,data_basis
+R01,N15,N28,corridor,848,0,848,8.48,Modul koridor bertetangga pada lantai yang sama,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R02,N28,N14,corridor,888,0,888,8.88,Modul koridor bertetangga pada lantai yang sama,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R03,N01,N14,primary_access,706,0,706,7.06,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R04,N01,N28,alternative_access,1594,0,1594,15.94,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R05,N02,N15,primary_access,300,0,300,3.0,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R06,N02,N28,alternative_access,1148,0,1148,11.48,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R07,N03,N28,primary_access,476,0,476,4.76,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R08,N03,N15,alternative_access,804,0,804,8.04,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R09,N04,N28,primary_access,636,0,636,6.36,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R10,N04,N14,alternative_access,684,0,684,6.84,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R11,N05,N14,primary_access,530,0,530,5.3,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R12,N05,N28,alternative_access,1418,0,1418,14.18,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R13,N06,N15,primary_access,354,0,354,3.54,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R14,N06,N28,alternative_access,1202,0,1202,12.02,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R15,N07,N28,primary_access,598,0,598,5.98,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R16,N07,N15,alternative_access,790,0,790,7.9,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R17,N08,N14,primary_access,584,0,584,5.84,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R18,N08,N28,alternative_access,1472,0,1472,14.72,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R19,N09,N28,primary_access,690,0,690,6.9,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R20,N09,N14,alternative_access,738,0,738,7.38,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R21,N10,N15,primary_access,678,0,678,6.78,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R22,N10,N28,alternative_access,1526,0,1526,15.26,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R23,N11,N28,primary_access,854,0,854,8.54,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R24,N11,N15,alternative_access,1182,0,1182,11.82,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R25,N12,N28,primary_access,878,0,878,8.78,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R26,N12,N14,alternative_access,1198,0,1198,11.98,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R27,N13,N14,primary_access,974,0,974,9.74,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R28,N13,N28,alternative_access,1102,0,1102,11.02,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R29,N27,N14,primary_access,1064,0,1064,10.64,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R30,N27,N28,alternative_access,1952,0,1952,19.52,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R31,N29,N28,primary_access,396,0,396,3.96,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R32,N29,N15,alternative_access,992,0,992,9.92,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R33,N26,N25,corridor,782,0,782,7.82,Modul koridor bertetangga pada lantai yang sama,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R34,N25,N22,corridor,906,0,906,9.06,Modul koridor bertetangga pada lantai yang sama,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R35,N16,N26,primary_access,274,0,274,2.74,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R36,N16,N25,alternative_access,1012,0,1012,10.12,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R37,N17,N26,primary_access,522,0,522,5.22,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R38,N17,N25,alternative_access,764,0,764,7.64,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R39,N18,N25,primary_access,454,0,454,4.54,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R40,N18,N22,alternative_access,956,0,956,9.56,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R41,N19,N22,primary_access,466,0,466,4.66,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R42,N19,N25,alternative_access,1372,0,1372,13.72,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R43,N20,N26,primary_access,440,0,440,4.4,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R44,N20,N25,alternative_access,910,0,910,9.1,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R45,N21,N25,primary_access,328,0,328,3.28,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R46,N21,N26,alternative_access,1110,0,1110,11.1,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R47,N23,N22,primary_access,496,0,496,4.96,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R48,N23,N25,alternative_access,978,0,978,9.78,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R49,N24,N22,primary_access,698,0,698,6.98,Akses ke modul koridor terdekat berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R50,N24,N25,alternative_access,1604,0,1604,16.04,Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal,,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R51,N14,N22,interfloor,1502,400,1902,19.02,Relay lantai 1 dan 2 melalui jalur vertikal konseptual S1,S1,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+R52,N01,N23,interfloor,2480,400,2880,28.8,Panel dan gateway melalui jalur vertikal konseptual S1; kabel berbeda tetapi berbagi zona risiko,S1,denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)

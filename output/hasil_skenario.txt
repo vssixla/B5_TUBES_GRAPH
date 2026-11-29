@@ -1,0 +1,43 @@
+Pengujian jaringan gudang | Kruskal dan Dynamic MST
+
+TC-01 | Kondisi normal
+  MST | Kruskal 184,42 m | Dynamic MST 184,42 m
+  Akses N01: 29/29 | Komponen: 1
+  LULUS
+
+TC-02 | Kabel kandidat rusak
+  MST | Kruskal 184,42 m | Dynamic MST 184,42 m
+  Akses N01: 29/29 | Komponen: 1
+  LULUS
+
+TC-03 | Kabel pohon rusak
+  MST | Kruskal 193,30 m | Dynamic MST 193,30 m
+  Akses N01: 29/29 | Komponen: 1
+  LULUS
+
+TC-04 | Gangguan bertahap
+  MSF | Kruskal 182,76 m | Dynamic MST 182,76 m
+  Akses N01: 18/29 | Komponen: 2
+  LULUS
+
+TC-05 | Gangguan kedua kabel antarlantai
+  MSF | Kruskal 165,40 m | Dynamic MST 165,40 m
+  Akses N01: 18/29 | Komponen: 2
+  LULUS
+
+TC-06 | Isolasi perangkat N02
+  MSF | Kruskal 181,42 m | Dynamic MST 181,42 m
+  Akses N01: 28/29 | Komponen: 2
+  LULUS
+
+TC-07 | Seluruh kabel rusak
+  MSF | Kruskal 0,00 m | Dynamic MST 0,00 m
+  Akses N01: 1/29 | Komponen: 29
+  LULUS
+
+TC-08 | Reset dan bangun ulang
+  MST | Kruskal 184,42 m | Dynamic MST 184,42 m
+  Akses N01: 29/29 | Komponen: 1
+  LULUS
+
+Ringkasan: 8/8 kasus lulus.

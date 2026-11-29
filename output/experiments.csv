@@ -1,0 +1,41 @@
+﻿scenario_id,snapshot,iteration,algorithm,newly_failed,failed,active_edges,selected_edges,total_m,computation_ms,edge_checks,vertices_visited,union_attempts,trace_steps,components,panel_reach,solution,valid,optimal,update_status,replacements
+TC-01,0,0,kruskal,,,52,28,184.42,0.352611,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-01,0,0,dynamic_mst,,,52,28,184.42,0.2857,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-02,0,0,kruskal,,,52,28,184.42,0.284118,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-02,0,0,dynamic_mst,,,52,28,184.42,0.264397,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-02,1,1,kruskal,R01,R01,51,28,184.42,0.246,49,0,49,100,1,29,MST,True,True,Dibangun ulang,
+TC-02,1,1,dynamic_mst,R01,R01,51,28,184.42,0.021843,0,0,0,3,1,29,MST,True,True,MST dipertahankan,
+TC-03,0,0,kruskal,,,52,28,184.42,0.251909,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-03,0,0,dynamic_mst,,,52,28,184.42,0.266301,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-03,1,1,kruskal,R03,R03,51,28,193.3,0.228924,49,0,49,100,1,29,MST,True,True,Dibangun ulang,
+TC-03,1,1,dynamic_mst,R03,R03,51,28,193.3,0.230768,51,1,0,55,1,29,MST,True,True,MST direkonstruksi,R03/R04
+TC-04,0,0,kruskal,,,52,28,184.42,0.236777,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-04,0,0,dynamic_mst,,,52,28,184.42,0.251769,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-04,1,1,kruskal,R01,R01,51,28,184.42,0.231758,49,0,49,100,1,29,MST,True,True,Dibangun ulang,
+TC-04,1,1,dynamic_mst,R01,R01,51,28,184.42,0.017467,0,0,0,3,1,29,MST,True,True,MST dipertahankan,
+TC-04,2,2,kruskal,R03,"R01,R03",50,28,193.3,0.218969,48,0,48,98,1,29,MST,True,True,Dibangun ulang,
+TC-04,2,2,dynamic_mst,R03,"R01,R03",50,28,193.3,0.116345,50,1,0,54,1,29,MST,True,True,MST direkonstruksi,R03/R04
+TC-04,3,3,kruskal,R51,"R01,R03,R51",49,28,203.08,0.556267,49,0,49,100,1,29,MST,True,True,Dibangun ulang,
+TC-04,3,3,dynamic_mst,R51,"R01,R03,R51",49,28,203.08,0.130727,49,18,0,53,1,29,MST,True,True,MST direkonstruksi,R51/R52
+TC-04,4,4,kruskal,R52,"R01,R03,R51,R52",48,27,174.28,0.225569,48,0,48,98,2,18,MSF,True,True,Dibangun ulang,
+TC-04,4,4,dynamic_mst,R52,"R01,R03,R51,R52",48,27,174.28,0.126791,48,18,0,52,2,18,MSF,True,True,Graf terputus · MSF,
+TC-04,5,5,kruskal,R05,"R01,R03,R51,R52,R05",47,27,182.76,0.28614,47,0,47,96,2,18,MSF,True,True,Dibangun ulang,
+TC-04,5,5,dynamic_mst,R05,"R01,R03,R51,R52,R05",47,27,182.76,0.107452,47,1,0,51,2,18,MSF,True,True,MSF diperbarui,R05/R06
+TC-05,0,0,kruskal,,,52,28,184.42,0.385309,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-05,0,0,dynamic_mst,,,52,28,184.42,0.271478,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-05,1,1,kruskal,"R51,R52","R51,R52",50,27,165.4,0.254513,50,0,50,102,2,18,MSF,True,True,Dibangun ulang,
+TC-05,1,1,dynamic_mst,"R51,R52","R51,R52",50,27,165.4,0.240372,101,36,0,108,2,18,MSF,True,True,Graf terputus · MSF,R51/R52
+TC-06,0,0,kruskal,,,52,28,184.42,0.26561,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-06,0,0,dynamic_mst,,,52,28,184.42,0.229765,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-06,1,1,kruskal,"R05,R06","R05,R06",50,27,181.42,0.253221,50,0,50,102,2,28,MSF,True,True,Dibangun ulang,
+TC-06,1,1,dynamic_mst,"R05,R06","R05,R06",50,27,181.42,0.216706,101,2,0,108,2,28,MSF,True,True,Graf terputus · MSF,R05/R06
+TC-07,0,0,kruskal,,,52,28,184.42,0.268034,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-07,0,0,dynamic_mst,,,52,28,184.42,0.235655,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-07,1,1,kruskal,"R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R49,R50,R51,R52","R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R49,R50,R51,R52",0,0,0.0,0.029064,0,0,0,2,29,1,MSF,True,True,Dibangun ulang,
+TC-07,1,1,dynamic_mst,"R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R49,R50,R51,R52","R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R49,R50,R51,R52",0,0,0.0,2.910179,1206,123,0,1360,29,1,MSF,True,True,Graf terputus · MSF,"R03/R04,R04/R52,R05/R06,R07/R08,R09/R20,R11/R12,R13/R14,R15/R32,R17/R18,R19/R28,R21/R22,R23/R24,R25/R26,R27/R30,R34/R40,R35/R36,R37/R44,R39/R48,R41/R42,R43/R46,R47/R50"
+TC-08,0,0,kruskal,,,52,28,184.42,0.2393,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-08,0,0,dynamic_mst,,,52,28,184.42,0.230907,50,0,50,102,1,29,MST,True,True,State awal terbentuk,
+TC-08,1,1,kruskal,R03,R03,51,28,193.3,0.267482,49,0,49,100,1,29,MST,True,True,Dibangun ulang,
+TC-08,1,1,dynamic_mst,R03,R03,51,28,193.3,0.121232,51,1,0,55,1,29,MST,True,True,MST direkonstruksi,R03/R04
+TC-08,2,0,kruskal,,,52,28,184.42,0.243406,50,0,50,102,1,29,MST,True,True,Dibangun ulang,
+TC-08,2,0,dynamic_mst,,,52,28,184.42,0.281393,50,0,50,102,1,29,MST,True,True,State awal terbentuk,

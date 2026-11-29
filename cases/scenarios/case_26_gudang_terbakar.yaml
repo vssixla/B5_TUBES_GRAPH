@@ -1,0 +1,949 @@
+metadata:
+  description: Simulasi akademik; bukan instalasi alarm tersertifikasi
+  graph_type: simple_undirected_weighted
+  control_node: N01
+  weight_unit: cm
+  display_unit: m
+  calibration:
+    m_per_pixel: 0.02
+    interfloor_cable_height_m: 4
+    corridor_y_px:
+      1: 905
+      2: 427
+    riser_x_px: 1475
+    source: denah konseptual; spesifikasi Waringin Kosambi Blok N 610 m2 dan tinggi
+      7-9 m sebagai pembanding, bukan ukuran lokasi kejadian
+  case_id: case_26_gudang_terbakar
+  source_revision: case_26_gudang_terbakar_revisi_pilar2
+  title: Optimasi Rekonstruksi Jaringan Komunikasi Deteksi Kebakaran Gudang Menggunakan
+    MST
+  algorithms:
+  - kruskal
+  - dynamic_mst
+topology:
+  nodes:
+  - id: N01
+    label: Fire Alarm Control Panel
+    pos:
+    - 1203
+    - 1202
+    area: Ruang Panel Alarm
+    floor: Lantai 1
+    function: Menerima dan mengolah sinyal dari seluruh perangkat deteksi kebakaran,
+      kemudian mengendalikan sistem peringatan kebakaran.
+    floor_number: 1
+    network_role: device communication module
+  - id: N02
+    label: Smoke Detector
+    pos:
+    - 242
+    - 796
+    area: Area Penerimaan (Receiving)
+    floor: Lantai 1
+    function: Mendeteksi keberadaan asap sebagai indikasi awal terjadinya kebakaran
+      pada area penerimaan barang.
+    floor_number: 1
+    network_role: device communication module
+  - id: N03
+    label: Smoke Detector
+    pos:
+    - 577
+    - 797
+    area: Zona Penyimpanan A (Pangan Kering)
+    floor: Lantai 1
+    function: Mendeteksi asap yang muncul akibat potensi kebakaran pada area penyimpanan
+      pangan kering.
+    floor_number: 1
+    network_role: device communication module
+  - id: N04
+    label: Smoke Detector
+    pos:
+    - 913
+    - 797
+    area: Zona Penyimpanan B (Makanan Kemasan)
+    floor: Lantai 1
+    function: Mendeteksi keberadaan asap untuk memberikan peringatan dini terhadap
+      potensi kebakaran.
+    floor_number: 1
+    network_role: device communication module
+  - id: N05
+    label: Heat Detector
+    pos:
+    - 1304
+    - 797
+    area: Penyimpanan Minuman
+    floor: Lantai 1
+    function: Mendeteksi kenaikan suhu yang tidak normal sebagai indikasi potensi
+      kebakaran pada area penyimpanan minuman.
+    floor_number: 1
+    network_role: device communication module
+  - id: N06
+    label: Heat Detector
+    pos:
+    - 241
+    - 1040
+    area: Ruang Bahan Kimia
+    floor: Lantai 1
+    function: Mendeteksi kenaikan suhu secara tidak normal untuk mengidentifikasi
+      potensi kebakaran pada area penyimpanan bahan kimia.
+    floor_number: 1
+    network_role: device communication module
+  - id: N07
+    label: Temperature Sensor
+    pos:
+    - 543
+    - 1040
+    area: Cold Storage
+    floor: Lantai 1
+    function: Memantau suhu ruangan untuk memastikan kondisi penyimpanan tetap sesuai
+      dengan kebutuhan produk.
+    floor_number: 1
+    network_role: device communication module
+  - id: N08
+    label: Smoke Detector
+    pos:
+    - 1304
+    - 1040
+    area: Area Pengemasan (Packing)
+    floor: Lantai 1
+    function: Mendeteksi asap yang timbul akibat potensi kebakaran selama aktivitas
+      pengemasan barang.
+    floor_number: 1
+    network_role: device communication module
+  - id: N09
+    label: Smoke Detector
+    pos:
+    - 913
+    - 1040
+    area: Area Sortir
+    floor: Lantai 1
+    function: Mendeteksi keberadaan asap sebagai peringatan dini apabila terjadi kebakaran
+      pada area penyortiran barang.
+    floor_number: 1
+    network_role: device communication module
+  - id: N10
+    label: Smoke Detector
+    pos:
+    - 241
+    - 1202
+    area: Area Pengiriman (Shipping)
+    floor: Lantai 1
+    function: Mendeteksi keberadaan asap untuk mengidentifikasi potensi kebakaran
+      pada area pengiriman barang.
+    floor_number: 1
+    network_role: device communication module
+  - id: N11
+    label: Smoke Detector
+    pos:
+    - 577
+    - 1202
+    area: Loading Dock
+    floor: Lantai 1
+    function: Mendeteksi asap sebagai indikasi awal kebakaran pada area bongkar muat
+      barang.
+    floor_number: 1
+    network_role: device communication module
+  - id: N12
+    label: Heat Detector
+    pos:
+    - 845
+    - 1202
+    area: Ruang Listrik / Mesin
+    floor: Lantai 1
+    function: Mendeteksi kenaikan suhu berlebih yang dapat mengindikasikan terjadinya
+      overheating atau kebakaran pada instalasi listrik dan mesin.
+    floor_number: 1
+    network_role: device communication module
+  - id: N13
+    label: Smoke Detector
+    pos:
+    - 957
+    - 1202
+    area: Ruang Listrik / Mesin
+    floor: Lantai 1
+    function: Mendeteksi asap yang mungkin timbul akibat gangguan listrik, korsleting,
+      atau kebakaran pada ruang listrik dan mesin.
+    floor_number: 1
+    network_role: device communication module
+  - id: N14
+    label: Communication Relay
+    pos:
+    - 1147
+    - 905
+    area: Koridor Lantai 1
+    floor: Lantai 1
+    function: Meneruskan sinyal komunikasi antara perangkat sistem deteksi kebakaran
+      dengan perangkat atau sistem pengendali lainnya.
+    floor_number: 1
+    network_role: corridor communication module
+  - id: N15
+    label: Manual Call Point
+    pos:
+    - 283
+    - 905
+    area: Koridor Lantai 1
+    floor: Lantai 1
+    function: Memungkinkan seseorang mengaktifkan alarm kebakaran secara manual ketika
+      menemukan indikasi kebakaran.
+    floor_number: 1
+    network_role: corridor communication module
+  - id: N16
+    label: Smoke Detector
+    pos:
+    - 219
+    - 301
+    area: Penyimpanan Obat-obatan
+    floor: Lantai 2
+    function: Mendeteksi keberadaan asap sebagai indikasi awal kebakaran pada area
+      penyimpanan obat-obatan.
+    floor_number: 2
+    network_role: device communication module
+  - id: N17
+    label: Temperature-Humidity Sensor
+    pos:
+    - 343
+    - 301
+    area: Penyimpanan Obat-obatan
+    floor: Lantai 2
+    function: Memantau suhu dan kelembapan ruangan untuk menjaga kondisi penyimpanan
+      obat-obatan tetap sesuai standar.
+    floor_number: 2
+    network_role: device communication module
+  - id: N18
+    label: Smoke Detector
+    pos:
+    - 700
+    - 301
+    area: Zona C – Elektronik
+    floor: Lantai 2
+    function: Mendeteksi keberadaan asap untuk mengidentifikasi potensi kebakaran
+      pada area penyimpanan barang elektronik.
+    floor_number: 2
+    network_role: device communication module
+  - id: N19
+    label: Smoke Detector
+    pos:
+    - 1159
+    - 301
+    area: Zona D – Barang Ringan (Pakaian / Tekstil)
+    floor: Lantai 2
+    function: Mendeteksi asap sebagai peringatan dini terhadap potensi kebakaran pada
+      area penyimpanan pakaian dan tekstil.
+    floor_number: 2
+    network_role: device communication module
+  - id: N20
+    label: Smoke Detector
+    pos:
+    - 286
+    - 569
+    area: Ruang Administrasi
+    floor: Lantai 2
+    function: Mendeteksi keberadaan asap untuk memberikan peringatan dini apabila
+      terjadi kebakaran di ruang administrasi.
+    floor_number: 2
+    network_role: device communication module
+  - id: N21
+    label: Smoke Detector
+    pos:
+    - 622
+    - 568
+    area: Ruang Kontrol dan Jaringan
+    floor: Lantai 2
+    function: Mendeteksi asap sebagai indikasi awal kebakaran pada area pengelolaan
+      perangkat kontrol dan jaringan.
+    floor_number: 2
+    network_role: device communication module
+  - id: N22
+    label: Communication Relay
+    pos:
+    - 1052
+    - 427
+    area: Koridor Lantai 2
+    floor: Lantai 2
+    function: Meneruskan sinyal komunikasi antara perangkat deteksi kebakaran dan
+      sistem pengendali pada lantai 2.
+    floor_number: 2
+    network_role: corridor communication module
+  - id: N23
+    label: Network Gateway
+    pos:
+    - 946
+    - 569
+    area: Ruang Kontrol dan Jaringan
+    floor: Lantai 2
+    function: Menghubungkan perangkat sistem deteksi kebakaran dengan jaringan komunikasi
+      agar pertukaran data dan sinyal dapat berlangsung.
+    floor_number: 2
+    network_role: device communication module
+  - id: N24
+    label: Backup Communication Unit
+    pos:
+    - 1259
+    - 569
+    area: Ruang Kontrol dan Jaringan
+    floor: Lantai 2
+    function: Menyediakan jalur komunikasi cadangan apabila jalur komunikasi utama
+      mengalami gangguan atau kegagalan.
+    floor_number: 2
+    network_role: device communication module
+  - id: N25
+    label: Alarm Siren & Strobe
+    pos:
+    - 599
+    - 427
+    area: Koridor Lantai 2
+    floor: Lantai 2
+    function: Menghasilkan suara alarm dan kilatan cahaya untuk memperingatkan penghuni
+      ketika terjadi kebakaran.
+    floor_number: 2
+    network_role: corridor communication module
+  - id: N26
+    label: Manual Call Point
+    pos:
+    - 208
+    - 427
+    area: Koridor Lantai 2
+    floor: Lantai 2
+    function: Memungkinkan penghuni mengaktifkan alarm kebakaran secara manual ketika
+      menemukan kondisi darurat.
+    floor_number: 2
+    network_role: corridor communication module
+  - id: N27
+    label: Smoke Detector
+    pos:
+    - 1382
+    - 1202
+    area: Ruang Panel Alarm
+    floor: Lantai 1
+    function: Mendeteksi keberadaan asap pada ruang panel alarm untuk memberikan peringatan
+      dini apabila terjadi kebakaran di area tersebut.
+    floor_number: 1
+    network_role: device communication module
+  - id: N28
+    label: Alarm Siren & Strobe
+    pos:
+    - 705
+    - 907
+    area: Koridor Lantai 1
+    floor: Lantai 1
+    function: Menghasilkan suara alarm dan kilatan cahaya sebagai peringatan kepada
+      seluruh penghuni gudang ketika terjadi kondisi darurat.
+    floor_number: 1
+    network_role: corridor communication module
+  - id: N29
+    label: Detektor Api
+    pos:
+    - 644
+    - 1040
+    area: Cold Storage
+    floor: Lantai 1
+    function: Mendeteksi keberadaan nyala api secara langsung untuk mengidentifikasi
+      potensi kebakaran pada area cold storage.
+    floor_number: 1
+    network_role: device communication module
+  edges:
+  - from: N15
+    to: N28
+    weight: 848
+    edge_id: R01
+    edge_type: corridor
+    route_horizontal_cm: 848
+    route_vertical_cm: 0
+    weight_m: 8.48
+    route_reason: Modul koridor bertetangga pada lantai yang sama
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N28
+    to: N14
+    weight: 888
+    edge_id: R02
+    edge_type: corridor
+    route_horizontal_cm: 888
+    route_vertical_cm: 0
+    weight_m: 8.88
+    route_reason: Modul koridor bertetangga pada lantai yang sama
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N01
+    to: N14
+    weight: 706
+    edge_id: R03
+    edge_type: primary_access
+    route_horizontal_cm: 706
+    route_vertical_cm: 0
+    weight_m: 7.06
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N01
+    to: N28
+    weight: 1594
+    edge_id: R04
+    edge_type: alternative_access
+    route_horizontal_cm: 1594
+    route_vertical_cm: 0
+    weight_m: 15.94
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N02
+    to: N15
+    weight: 300
+    edge_id: R05
+    edge_type: primary_access
+    route_horizontal_cm: 300
+    route_vertical_cm: 0
+    weight_m: 3.0
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N02
+    to: N28
+    weight: 1148
+    edge_id: R06
+    edge_type: alternative_access
+    route_horizontal_cm: 1148
+    route_vertical_cm: 0
+    weight_m: 11.48
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N03
+    to: N28
+    weight: 476
+    edge_id: R07
+    edge_type: primary_access
+    route_horizontal_cm: 476
+    route_vertical_cm: 0
+    weight_m: 4.76
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N03
+    to: N15
+    weight: 804
+    edge_id: R08
+    edge_type: alternative_access
+    route_horizontal_cm: 804
+    route_vertical_cm: 0
+    weight_m: 8.04
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N04
+    to: N28
+    weight: 636
+    edge_id: R09
+    edge_type: primary_access
+    route_horizontal_cm: 636
+    route_vertical_cm: 0
+    weight_m: 6.36
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N04
+    to: N14
+    weight: 684
+    edge_id: R10
+    edge_type: alternative_access
+    route_horizontal_cm: 684
+    route_vertical_cm: 0
+    weight_m: 6.84
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N05
+    to: N14
+    weight: 530
+    edge_id: R11
+    edge_type: primary_access
+    route_horizontal_cm: 530
+    route_vertical_cm: 0
+    weight_m: 5.3
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N05
+    to: N28
+    weight: 1418
+    edge_id: R12
+    edge_type: alternative_access
+    route_horizontal_cm: 1418
+    route_vertical_cm: 0
+    weight_m: 14.18
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N06
+    to: N15
+    weight: 354
+    edge_id: R13
+    edge_type: primary_access
+    route_horizontal_cm: 354
+    route_vertical_cm: 0
+    weight_m: 3.54
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N06
+    to: N28
+    weight: 1202
+    edge_id: R14
+    edge_type: alternative_access
+    route_horizontal_cm: 1202
+    route_vertical_cm: 0
+    weight_m: 12.02
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N07
+    to: N28
+    weight: 598
+    edge_id: R15
+    edge_type: primary_access
+    route_horizontal_cm: 598
+    route_vertical_cm: 0
+    weight_m: 5.98
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N07
+    to: N15
+    weight: 790
+    edge_id: R16
+    edge_type: alternative_access
+    route_horizontal_cm: 790
+    route_vertical_cm: 0
+    weight_m: 7.9
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N08
+    to: N14
+    weight: 584
+    edge_id: R17
+    edge_type: primary_access
+    route_horizontal_cm: 584
+    route_vertical_cm: 0
+    weight_m: 5.84
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N08
+    to: N28
+    weight: 1472
+    edge_id: R18
+    edge_type: alternative_access
+    route_horizontal_cm: 1472
+    route_vertical_cm: 0
+    weight_m: 14.72
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N09
+    to: N28
+    weight: 690
+    edge_id: R19
+    edge_type: primary_access
+    route_horizontal_cm: 690
+    route_vertical_cm: 0
+    weight_m: 6.9
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N09
+    to: N14
+    weight: 738
+    edge_id: R20
+    edge_type: alternative_access
+    route_horizontal_cm: 738
+    route_vertical_cm: 0
+    weight_m: 7.38
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N10
+    to: N15
+    weight: 678
+    edge_id: R21
+    edge_type: primary_access
+    route_horizontal_cm: 678
+    route_vertical_cm: 0
+    weight_m: 6.78
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N10
+    to: N28
+    weight: 1526
+    edge_id: R22
+    edge_type: alternative_access
+    route_horizontal_cm: 1526
+    route_vertical_cm: 0
+    weight_m: 15.26
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N11
+    to: N28
+    weight: 854
+    edge_id: R23
+    edge_type: primary_access
+    route_horizontal_cm: 854
+    route_vertical_cm: 0
+    weight_m: 8.54
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N11
+    to: N15
+    weight: 1182
+    edge_id: R24
+    edge_type: alternative_access
+    route_horizontal_cm: 1182
+    route_vertical_cm: 0
+    weight_m: 11.82
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N12
+    to: N28
+    weight: 878
+    edge_id: R25
+    edge_type: primary_access
+    route_horizontal_cm: 878
+    route_vertical_cm: 0
+    weight_m: 8.78
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N12
+    to: N14
+    weight: 1198
+    edge_id: R26
+    edge_type: alternative_access
+    route_horizontal_cm: 1198
+    route_vertical_cm: 0
+    weight_m: 11.98
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N13
+    to: N14
+    weight: 974
+    edge_id: R27
+    edge_type: primary_access
+    route_horizontal_cm: 974
+    route_vertical_cm: 0
+    weight_m: 9.74
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N13
+    to: N28
+    weight: 1102
+    edge_id: R28
+    edge_type: alternative_access
+    route_horizontal_cm: 1102
+    route_vertical_cm: 0
+    weight_m: 11.02
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N27
+    to: N14
+    weight: 1064
+    edge_id: R29
+    edge_type: primary_access
+    route_horizontal_cm: 1064
+    route_vertical_cm: 0
+    weight_m: 10.64
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N27
+    to: N28
+    weight: 1952
+    edge_id: R30
+    edge_type: alternative_access
+    route_horizontal_cm: 1952
+    route_vertical_cm: 0
+    weight_m: 19.52
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N29
+    to: N28
+    weight: 396
+    edge_id: R31
+    edge_type: primary_access
+    route_horizontal_cm: 396
+    route_vertical_cm: 0
+    weight_m: 3.96
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N29
+    to: N15
+    weight: 992
+    edge_id: R32
+    edge_type: alternative_access
+    route_horizontal_cm: 992
+    route_vertical_cm: 0
+    weight_m: 9.92
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N26
+    to: N25
+    weight: 782
+    edge_id: R33
+    edge_type: corridor
+    route_horizontal_cm: 782
+    route_vertical_cm: 0
+    weight_m: 7.82
+    route_reason: Modul koridor bertetangga pada lantai yang sama
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N25
+    to: N22
+    weight: 906
+    edge_id: R34
+    edge_type: corridor
+    route_horizontal_cm: 906
+    route_vertical_cm: 0
+    weight_m: 9.06
+    route_reason: Modul koridor bertetangga pada lantai yang sama
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N16
+    to: N26
+    weight: 274
+    edge_id: R35
+    edge_type: primary_access
+    route_horizontal_cm: 274
+    route_vertical_cm: 0
+    weight_m: 2.74
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N16
+    to: N25
+    weight: 1012
+    edge_id: R36
+    edge_type: alternative_access
+    route_horizontal_cm: 1012
+    route_vertical_cm: 0
+    weight_m: 10.12
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N17
+    to: N26
+    weight: 522
+    edge_id: R37
+    edge_type: primary_access
+    route_horizontal_cm: 522
+    route_vertical_cm: 0
+    weight_m: 5.22
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N17
+    to: N25
+    weight: 764
+    edge_id: R38
+    edge_type: alternative_access
+    route_horizontal_cm: 764
+    route_vertical_cm: 0
+    weight_m: 7.64
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N18
+    to: N25
+    weight: 454
+    edge_id: R39
+    edge_type: primary_access
+    route_horizontal_cm: 454
+    route_vertical_cm: 0
+    weight_m: 4.54
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N18
+    to: N22
+    weight: 956
+    edge_id: R40
+    edge_type: alternative_access
+    route_horizontal_cm: 956
+    route_vertical_cm: 0
+    weight_m: 9.56
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N19
+    to: N22
+    weight: 466
+    edge_id: R41
+    edge_type: primary_access
+    route_horizontal_cm: 466
+    route_vertical_cm: 0
+    weight_m: 4.66
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N19
+    to: N25
+    weight: 1372
+    edge_id: R42
+    edge_type: alternative_access
+    route_horizontal_cm: 1372
+    route_vertical_cm: 0
+    weight_m: 13.72
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N20
+    to: N26
+    weight: 440
+    edge_id: R43
+    edge_type: primary_access
+    route_horizontal_cm: 440
+    route_vertical_cm: 0
+    weight_m: 4.4
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N20
+    to: N25
+    weight: 910
+    edge_id: R44
+    edge_type: alternative_access
+    route_horizontal_cm: 910
+    route_vertical_cm: 0
+    weight_m: 9.1
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N21
+    to: N25
+    weight: 328
+    edge_id: R45
+    edge_type: primary_access
+    route_horizontal_cm: 328
+    route_vertical_cm: 0
+    weight_m: 3.28
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N21
+    to: N26
+    weight: 1110
+    edge_id: R46
+    edge_type: alternative_access
+    route_horizontal_cm: 1110
+    route_vertical_cm: 0
+    weight_m: 11.1
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N23
+    to: N22
+    weight: 496
+    edge_id: R47
+    edge_type: primary_access
+    route_horizontal_cm: 496
+    route_vertical_cm: 0
+    weight_m: 4.96
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N23
+    to: N25
+    weight: 978
+    edge_id: R48
+    edge_type: alternative_access
+    route_horizontal_cm: 978
+    route_vertical_cm: 0
+    weight_m: 9.78
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N24
+    to: N22
+    weight: 698
+    edge_id: R49
+    edge_type: primary_access
+    route_horizontal_cm: 698
+    route_vertical_cm: 0
+    weight_m: 6.98
+    route_reason: Akses ke modul koridor terdekat berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N24
+    to: N25
+    weight: 1604
+    edge_id: R50
+    edge_type: alternative_access
+    route_horizontal_cm: 1604
+    route_vertical_cm: 0
+    weight_m: 16.04
+    route_reason: Akses ke modul koridor terdekat kedua berdasarkan jarak horizontal
+    shared_riser: ''
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N14
+    to: N22
+    weight: 1902
+    edge_id: R51
+    edge_type: interfloor
+    route_horizontal_cm: 1502
+    route_vertical_cm: 400
+    weight_m: 19.02
+    route_reason: Relay lantai 1 dan 2 melalui jalur vertikal konseptual S1
+    shared_riser: S1
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+  - from: N01
+    to: N23
+    weight: 2880
+    edge_id: R52
+    edge_type: interfloor
+    route_horizontal_cm: 2480
+    route_vertical_cm: 400
+    weight_m: 28.8
+    route_reason: Panel dan gateway melalui jalur vertikal konseptual S1; kabel berbeda
+      tetapi berbagi zona risiko
+    shared_riser: S1
+    data_basis: denah konseptual; skala 0.02 m/px; beda level kabel 4 m (asumsi)
+execution_plan:
+  start_node: N01
+  algorithm: dynamic_mst
+  events:
+  - step: 1
+    type: EDGE_REMOVED
+    edge_ids:
+    - R01
+    target_edge:
+    - N15
+    - N28
+  - step: 2
+    type: EDGE_REMOVED
+    edge_ids:
+    - R03
+    target_edge:
+    - N01
+    - N14
+  - step: 3
+    type: EDGE_REMOVED
+    edge_ids:
+    - R51
+    target_edge:
+    - N14
+    - N22
+  - step: 4
+    type: EDGE_REMOVED
+    edge_ids:
+    - R52
+    target_edge:
+    - N01
+    - N23

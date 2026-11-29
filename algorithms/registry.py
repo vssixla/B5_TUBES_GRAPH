@@ -1,8 +1,6 @@
 from typing import Dict, List, Type
 
 from core.base_algorithm import BaseGraphAlgorithm
-
-
 class AlgorithmRegistry:
     _algorithms: Dict[str, Type[BaseGraphAlgorithm]] = {}
     _aliases: Dict[str, str] = {}

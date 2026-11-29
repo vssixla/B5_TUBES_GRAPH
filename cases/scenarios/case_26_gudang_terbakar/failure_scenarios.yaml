@@ -1,0 +1,32 @@
+TC-01:
+  title: Kondisi normal
+  events: []
+  expected: {total_cm: 18442, reachable: 29, components: 1}
+TC-02:
+  title: Kabel kandidat rusak
+  events: [[R01]]
+  expected: {total_cm: 18442, reachable: 29, components: 1}
+TC-03:
+  title: Kabel pohon rusak
+  events: [[R03]]
+  expected: {total_cm: 19330, reachable: 29, components: 1}
+TC-04:
+  title: Gangguan bertahap
+  events: [[R01], [R03], [R51], [R52], [R05]]
+  expected: {total_cm: 18276, reachable: 18, components: 2}
+TC-05:
+  title: Gangguan kedua kabel antarlantai
+  events: [[R51, R52]]
+  expected: {total_cm: 16540, reachable: 18, components: 2}
+TC-06:
+  title: Isolasi perangkat N02
+  events: [[R05, R06]]
+  expected: {total_cm: 18142, reachable: 28, components: 2}
+TC-07:
+  title: Seluruh kabel rusak
+  events: [ALL]
+  expected: {total_cm: 0, reachable: 1, components: 29}
+TC-08:
+  title: Reset dan bangun ulang
+  events: [[R03], RESET, BUILD]
+  expected: {total_cm: 18442, reachable: 29, components: 1}

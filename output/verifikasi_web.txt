@@ -1,0 +1,1 @@
+PASS Chromium desktop/mobile · build, validation, dual/single, zoom/fit, opacity slider, sticky header, wider panels, traces, audio lifecycle, batch cuts, MSF, reset, exports.
